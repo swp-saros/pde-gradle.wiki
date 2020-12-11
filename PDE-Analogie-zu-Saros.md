@@ -8,7 +8,8 @@ In Saros wurde das Frontend (Saros-eclipse) vom Core (Saros-core) getrennt, um a
 # Manifest.MF Änderungen
 ## Vor der Separierung
 Vor der Änderung sah das Manifest des einteilligen Plugins folgendermaßen aus:
-//Hier Bild einfügen
+
+![Old Manifest for all in one](https://github.com/swp-saros/pde-gradle/blob/improvement/pde-doc/img/Manifest%20old.PNG)
 
 Das Manifest enthält über den Bundle-Classpath den Pfad zur JAR-Datei (hier im lib-Ordner). Damit die Funktionen der Jar-Datei entgültig verfügbar sind, muss in den Projekteinstellungen der Pfad zu der JAR-Datei ebenfalls deklariert werden.
 
@@ -30,4 +31,5 @@ Der Bundle-Classpath kann hier entfernt werden, da wir im Frontend keine JARs se
 ![Manifest Example Frontend](https://github.com/swp-saros/pde-gradle/blob/improvement/pde-doc/img/Manifest%20ExampleFrontend.PNG)
 
 Um die Klassen des importierten Package im Frontend zu verwenden, muss der Export-Package Name des zu verwendeten Packages im import Statement der Klasse benutzt werden.
-//Hier Bild einfügen
+
+![Import example](https://github.com/swp-saros/pde-gradle/blob/improvement/pde-doc/img/import-example.PNG)
