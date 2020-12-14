@@ -1,6 +1,8 @@
+# Erläuterungen zu den tasks in den build.gradle-Dateien von Saros:
+
 ## sarosEclipse
 Führt den Befehl zur Erzeugung der eclipse-jar indirekt (durch Abhängigkeit) aus und kopiert die beiden Ausgabe-Jar-Dateien von `Core` und `Eclipse` in das `build` Verzeichnis.
-```
+```gradle
     register("sarosEclipse", Copy::class) {
         dependsOn(
                 ":saros.core:test",
@@ -24,7 +26,7 @@ Konfiguration des Tasks verschiebt, bis er gebraucht wird ([Quelle](https://stac
 
 ## cleanAll
 Führt für alle Subprojekte (Eclipse, Intellij,...) den Task `<subprojekt>:clean` aus.
-```
+```gradle
     register("cleanAll") {
         dependsOn(subprojects.map { ":${it.name}:clean" })
 
@@ -37,7 +39,7 @@ Der `clean` Task ist Teil des `base` plugins [https://docs.gradle.org/current/us
 
 ## cleanGenerateLibAll
 Rekursives löschen vorhandener "lib/"-Ordner durch den Kotlin Befehl [deleteRecursively](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/java.io.-file/delete-recursively.html)
-```
+```gradle
     register("cleanGenerateLibAll") {
         doLast {
             project(":saros.eclipse").file("lib").deleteRecursively()
@@ -51,7 +53,7 @@ Rekursives löschen vorhandener "lib/"-Ordner durch den Kotlin Befehl [deleteRec
 Beispielausgabe von `project(":saros.eclipse").file("lib")`: `/home/beach/Dokumente/Uni/Informatik_BA/SWP_Grosse_Codebasis/saros/eclipse/lib`
 
 ## core:eclipse
-```
+```gradle
 sourceSets {
     main {
         java.srcDirs("src", "ext-src")
@@ -68,7 +70,7 @@ sourceSets {
 `main` ist der *default* der *sourceSet*s, wird durch das Java-Plugin erstellt, und implizit genutzt, wenn z.B. nur `compileJava` aufgerufen wird (anstatt `compileMainJava`) ([Quelle](https://docs.gradle.org/current/userguide/building_java_projects.html#sec:java_source_sets)).
 
 ## core:dependencies
-```
+```gradle
 dependencies {
     implementation(project(":saros.core"))
     // This is a workaround for https://github.com/saros-project/saros/issues/1086
