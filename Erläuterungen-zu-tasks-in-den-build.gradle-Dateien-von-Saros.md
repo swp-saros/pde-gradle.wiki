@@ -63,8 +63,9 @@ sourceSets {
     }
 }
 ```
-`sourceSets` gruppieren die Quelltexte logisch. `java` bezieht sich auf java-code, der vom java-compiler kompiliert wird [https://docs.gradle.org/current/dsl/org.gradle.api.tasks.SourceSet.html#org.gradle.api.tasks.SourceSet:java] und `resources` auf non-Java-Ressourcen, die in das Ressourcen-Output-Directory kopiert werden) [https://docs.gradle.org/current/dsl/org.gradle.api.tasks.SourceSet.html#org.gradle.api.tasks.SourceSet:resources]
-`main` ist der *default* der *sourceSet*s, wird durch das Java-Plugin erstellt, und implizit genutzt, wenn z.B. nur `compileJava` aufgerufen wird (anstatt `compileMainJava`) [https://docs.gradle.org/current/userguide/building_java_projects.html#sec:java_source_sets].
+`sourceSets` gruppieren die Quelltexte logisch. `java` bezieht sich auf java-code, der vom java-compiler kompiliert wird (siehe [hier](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.SourceSet.html#org.gradle.api.tasks.SourceSet:java)) und `resources` auf non-Java-Ressourcen, die in das Ressourcen-Output-Directory kopiert werden) (siehe [hier](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.SourceSet.html#org.gradle.api.tasks.SourceSet:resources)).
+
+`main` ist der *default* der *sourceSet*s, wird durch das Java-Plugin erstellt, und implizit genutzt, wenn z.B. nur `compileJava` aufgerufen wird (anstatt `compileMainJava`) ([Quelle](https://docs.gradle.org/current/userguide/building_java_projects.html#sec:java_source_sets)).
 
 ## core:dependencies
 ```
