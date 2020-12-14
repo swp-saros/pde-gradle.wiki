@@ -33,3 +33,8 @@ Der Bundle-Classpath kann hier entfernt werden, da wir im Frontend keine JARs se
 Um die Klassen des importierten Package im Frontend zu verwenden, muss der Export-Package Name des zu verwendeten Packages im import Statement der Klasse benutzt werden.
 
 ![Import example](https://github.com/swp-saros/pde-gradle/blob/master/img/import-example.PNG)
+
+### Json-simple.jar auch im Frontend benutzen
+Hierbei geht es um die Analogie zwischen Saros.Eclipse and Saros.Core, wobei hier log4j in Saros.Core importiert und exportiert wird, sodass Saros.Eclipse das selbe log4j verwenden kann.
+
+Damit das Beispiel Frontend die json-simple.jar verwenden kann, muss der "Core" das Bundle _org.json.simple_ exportieren und in den **Properties** vom Frontend muss der Speicherort der Jar-Datei als Classpath angegeben werden.
