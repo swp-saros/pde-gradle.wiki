@@ -1,5 +1,7 @@
 # Erläuterungen zu den tasks in den build.gradle-Dateien von Saros:
 
+Wenn man herausfinden möchte worum es sich bei einem bestimmten task `<task>` handelt, kann man den Gradle-Befehl `./gradlew help --task <task>` benutzen.
+
 ## sarosEclipse
 Führt den Befehl zur Erzeugung der eclipse-jar indirekt (durch Abhängigkeit) aus und kopiert die beiden Ausgabe-Jar-Dateien von `Core` und `Eclipse` in das `build` Verzeichnis.
 ```gradle
